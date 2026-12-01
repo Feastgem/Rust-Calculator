@@ -51,10 +51,21 @@ fn Tokenize(StringInput: String)-> Vec<TOKENS>{
 }
 
 fn Parse(RawArray : Vec<TOKENS>)-> Vec<TOKENS>{
-    let V: Vec<TOKENS> = Vec::new();
+    let mut ResultArr: Vec<TOKENS> = Vec::new();
     let ArrSize : usize = if RawArray.is_empty(){0} else {RawArray.len()}; //basically trinary
-    let mut OpLoc :Vec<usize> = Vec::new();
-    return V;
+    for i in ArrSize{ //handle negatives
+        let BBFR : Option<&TOKENS> = if i <= 0 {TOKENFLOAT(0)} else {RawArray.get(i-1)};
+        let Item : Option<&TOKENS> = RawArray.get(i);
+        let FBFR : Option<&TOKENS> = if i >= ArrSize {TOKENFLOAT(0)} else {RawArray.get(i+1)};
+        match Item {
+            TOKENSUB => {
+                if FBFR is TOKENFLOAT{
+                    //make FBFR multiply by -1 
+                }
+            }
+        }
+    }
+    return ResultArr;
 }
 
 
